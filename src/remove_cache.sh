@@ -1,5 +1,9 @@
 #!/bin/bash
 
+## La ruta se debe establecer si estuviera desde el init.sh
+source ./src/modules/importer_files.sh
+source ./src/modules/set_date_in_file.sh
+
 function remove_cache() {
   workindir=$1 # Primero argumento: directorio de trabajo
   modified_files=$(git -C "$workindir" diff --name-only)
@@ -14,12 +18,7 @@ function remove_cache() {
     choice=${choice:-s}
 
     if [ "$choice" == "s" ]; then
-      for file in $modified_files; do
-        filename=$(basename "$file")
-        imported_file=$(grep -rl --exclude-dir=".git" "$filename" "$workindir")
-        echo -e "$filename"
-        echo -e "\nimportado en: $imported_file"
-      done
+      importer_files "$modified_files" "$workindir"
     else
       echo "Operación cancelada."
     fi 
