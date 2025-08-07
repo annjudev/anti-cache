@@ -27,7 +27,7 @@ set_date_in_file() {
   if grep -q "$current_filename" "$parent_file" && ! grep -q "^[[:space:]]*#.*$current_filename" "$parent_file"; then
     # Evitar agregar date a líneas que ya son comentarios o contienen URLs completas
     sed -i -E "s|([^#]*[\"']?)${current_filename}([\"']?)([^?]*)|\\1${current_filename}?date_${current_date}\\2\\3|g" "$parent_file"
-    return $?
+    return $?x
   fi
 
   return 0
