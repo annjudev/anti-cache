@@ -1,3 +1,5 @@
+.anti-cache.sh
+
 # Logs
 logs
 *.log
