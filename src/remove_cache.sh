@@ -10,17 +10,22 @@ function remove_cache() {
   number_modified_files=$(echo "$modified_files" | wc -l)
 
   if [ -z "$modified_files" ]; then
-    echo "No hay archivos modificados."
+    echo "✅ No hay archivos modificados."
     return
   else
-    echo -e "\nSe encontraron ${number_modified_files} archivos modificados.\n¿Quieres eliminar el caché?\n"
+    echo -e "\n📊 Se encontraron ${number_modified_files} archivos modificados:"
+    echo "$modified_files" | sed 's/^/  📄 /'
+    echo -e "\n🔧 ¿Quieres eliminar el caché de estos archivos y propagar los cambios?"
+    echo "   Esto actualizará las fechas en todos los archivos que los importan."
     read -p "Elige una opción (s/n) [s]: " choice
     choice=${choice:-s}
 
     if [ "$choice" == "s" ]; then
+      echo ""
       importer_files "$modified_files" "$workindir"
+      echo -e "\n🎉 Proceso de eliminación de caché completado."
     else
-      echo "Operación cancelada."
+      echo "❌ Operación cancelada."
     fi 
   fi
 
